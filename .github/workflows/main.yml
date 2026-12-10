@@ -7,7 +7,7 @@ on:
       ['ccl-base']
     types: [opened, synchronize, reopened, closed]
 name: ojs-main
-run-name: "${{ github.event.action == 'closed' && format('Cancel CI for closed PR #{0}', github.event.pull_request.number) || github.event.pull_request.title || github.event.head_commit.message }}"
+run-name: "${{ github.event.action == 'closed' && format('Cancel CI for closed PR #{0}', github.event.pull_request.number) || github.event.pull_request.title || '' }}"
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
