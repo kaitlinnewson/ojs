@@ -4,13 +4,15 @@ on:
       - '*'
   pull_request:
     branches:
-      ['main']
+      ['ccl-base']
+    types: [opened, synchronize, reopened, closed]
 name: ojs-main
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
   ojs:
+    if: github.event.action != 'closed'
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
